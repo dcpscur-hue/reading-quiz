@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國語文學習單設計模組｜使用說明</title>
+<meta name="description" content="國語文學習單設計模組使用說明：上傳課文、依教學法生成學習單、線上閱讀測驗、成績分析。">
+<meta property="og:title" content="國語文學習單設計模組｜使用說明">
+<meta property="og:description" content="上傳課文 → 選教學法或閱讀測驗 → AI 生成 → 頁面上修改 → 列印或發布線上測驗。">
+<style>
+:root{--pri:#1f6f6b;--pri2:#e6f2f1;--line:#d8dedd;--bg:#f3f5f4;--txt:#222;--mut:#6b7472;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--txt);background:var(--bg);font-size:15px}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;background:#fff}
+textarea{resize:vertical}
+label{font-size:13px;color:var(--mut);display:block;margin:0 0 4px}
+.top{background:var(--pri);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;position:sticky;top:0;z-index:20}
+.top h1{font-size:18px;margin:0;white-space:nowrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#d7ecea;padding:8px 14px;border-radius:8px}
+.tabs button.on{background:rgba(255,255,255,.18);color:#fff}
+.top .user{margin-left:auto;font-size:12px;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.step{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px;align-items:center;justify-content:center}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .user{display:none}}
+.drop{border:2px dashed #a9c9c6;border-radius:12px;padding:22px;text-align:center;color:var(--mut);background:#fafcfc;cursor:pointer}
+.drop.over{background:var(--pri2);border-color:var(--pri)}
+.drop b{color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--pri2);border-radius:20px;padding:4px 6px 4px 12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.chip button{border:0;background:#fff;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;color:var(--mut)}
+.methods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.strats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.strats{grid-template-columns:1fr 1fr}}
+.strat{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;background:#fff;font-size:14px;color:var(--txt);margin:0}
+.strat input{width:auto;margin-top:3px;accent-color:var(--pri)}
+.strat small{display:block;color:var(--mut);font-size:12px;line-height:1.45;margin-top:2px}
+.strat.on{border-color:var(--pri);background:var(--pri2)}
+.strat .stg{font-size:11px;color:#fff;background:var(--pri);border-radius:4px;padding:0 5px;margin-right:4px}
+.genbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+/* 使用說明 */
+.gd-hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,#1f6f6b,#2f9a90);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.gd-hero h2{margin:0 0 6px;font-size:22px}.gd-hero p{margin:0;opacity:.92}
+.gd-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.gd-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;min-width:120px}
+.gd-step span{font-size:26px;display:block}.gd-step b{display:block;font-size:14px}.gd-step small{color:var(--mut);font-size:12px}
+.gd-flow i{font-style:normal;color:var(--pri);font-size:20px}
+@media(max-width:760px){.gd-flow i{display:none}.gd-step{min-width:0;flex:1 1 40%}}
+.gd-toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.gd-toc a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px 12px;font-size:13px;color:var(--pri);text-decoration:none}
+.gd-toc a:hover{border-color:var(--pri)}
+.gd h2 .step{width:auto;padding:0 8px;border-radius:12px}
+.gd-row{display:grid;grid-template-columns:1fr;gap:14px;align-items:start;margin-top:6px}
+.gd-row.two{grid-template-columns:1fr 1fr;margin-top:14px}
+@media(max-width:860px){.gd-row,.gd-row.two{grid-template-columns:1fr}}
+.gd ol{margin:0;padding-left:22px;line-height:1.85;font-size:14.5px}
+.gd ol li+li{margin-top:4px}
+.gd figure{margin:0;background:#f7f9f8;border:1px solid var(--line);border-radius:10px;padding:8px}
+.gd figure img{display:block;width:100%;border-radius:6px;border:1px solid #e4e8e7;background:#fff;cursor:zoom-in}
+.gd-zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:80;overflow:auto;cursor:zoom-out;padding:20px;text-align:center}
+.gd-zoom img{max-width:none;width:min(1600px,96vw);border-radius:8px;background:#fff}
+.gd-zoom p{color:#fff;margin:0 0 10px;font-size:14px}
+.gd figcaption{font-size:13.5px;color:#3d4745;text-align:center;margin-top:8px}
+.gd figcaption:after{content:"　🔍 點圖片可放大";color:var(--mut);font-size:12px}
+.gd figure.noimg img{display:none}
+.gd figure.noimg figcaption:before{content:"🖼 ";}
+kbd{border:1px solid #ccc;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;background:#fafafa;font-family:inherit}
+.gd-note{background:#fff8e6;border:1px solid #f3dca6;border-radius:10px;padding:12px 16px;font-size:14px}
+.gd-note p{margin:6px 0 0}
+.gd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:860px){.gd-grid{grid-template-columns:1fr 1fr}}
+.gd-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.gd-card span{font-size:24px}.gd-card b{display:block;margin:2px 0 4px}.gd-card p{margin:0;font-size:13.5px;color:#4a5452;line-height:1.7}
+.gd-access{display:flex;gap:12px;align-items:flex-start;background:#fff4e5;border:1.5px solid #f5c07a;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14.5px;line-height:1.7}
+.gd-access>span{font-size:26px;line-height:1}
+.gd-access a{color:#b45309;font-weight:bold;text-decoration:none;white-space:nowrap}
+.gd-tb td,.gd-tb th{font-size:14px}
+.gd-tb td:first-child{white-space:nowrap;font-weight:bold}
+.gd-x{margin-left:auto;flex:none;border:1px solid #e3c9a0;background:#fff;color:#8a5a1a;border-radius:16px;padding:3px 12px;font-size:13px;font-weight:normal;height:28px;display:inline-flex;align-items:center}
+.gd-x:hover{background:#fff8ef;border-color:#d9a65a}
+.gd h2 .gd-x{border-color:var(--line);color:var(--mut)}
+/* 產出類型 */
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;text-align:left}
+.out b{display:block;font-size:16px;margin-bottom:2px}
+.out span{font-size:13px;color:var(--mut)}
+.out.on{border-color:var(--pri);background:var(--pri2)}
+@media(max-width:760px){.outs{grid-template-columns:1fr}}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:760px){.levels{grid-template-columns:1fr}}
+.lv{border-radius:10px;padding:10px 12px;border:1.5px solid}
+.lv b{display:block}.lv span{font-size:12.5px;color:var(--mut);display:block;min-height:2.6em}
+.lv1{border-color:#90caf9;background:#f3f9ff}.lv2{border-color:#a5d6a7;background:#f4fbf4}.lv3{border-color:#ffcc80;background:#fff8ef}
+.num{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px}
+.num input{width:56px;text-align:center;padding:4px}
+.num button{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:4px 10px;margin:0;color:var(--txt);font-size:13px;cursor:pointer;background:#fff}
+.skills input,.ck input{width:auto;margin:0}
+.skills label.on{background:var(--pri2);border-color:var(--pri)}
+.ck{display:flex;gap:6px;align-items:center;margin:0;color:var(--txt);font-size:14px;cursor:pointer}
+/* 測驗編修 */
+.qcard{background:#fff;border:1px solid var(--line);border-left:5px solid #90caf9;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.qcard.L2{border-left-color:#81c784}.qcard.L3{border-left-color:#ffb74d}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qhead .no{font-weight:bold;font-size:16px;color:var(--pri);margin-right:4px}
+.qhead select,.qhead input{width:auto;padding:4px 8px;font-size:13px}
+.qhead .sp{flex:1}
+.qhead button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;font-size:13px}
+.qopt{display:grid;grid-template-columns:auto 1.6em 1fr 130px;gap:8px;align-items:center;margin:5px 0}
+.qopt input[type=radio]{width:18px;height:18px;margin:0;accent-color:#c62828}
+.qopt .lt{font-weight:bold;text-align:center}
+.qopt.right input[type=text]{border-color:#c62828;background:#fff6f6}
+.qopt select{padding:5px 6px;font-size:13px}
+@media(max-width:760px){.qopt{grid-template-columns:auto 1.6em 1fr}.qopt select{grid-column:3}}
+.segpv{font-family:"標楷體","DFKai-SB",serif;font-size:14px;color:#5d4f33;background:#fbf8f1;border:1px solid #eee2c8;border-radius:8px;padding:6px 10px;margin-bottom:8px;max-height:4.8em;overflow:auto;line-height:1.6}
+.qmore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:760px){.qmore{grid-template-columns:1fr}}
+.qsum{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.pill{border-radius:14px;padding:3px 10px;background:#f1f3f2}
+.pill.warn{background:#fff3e0;color:#b45309}
+.pill.L1{background:#e3f2fd}.pill.L2{background:#e8f5e9}.pill.L3{background:#fff3e0}
+/* 成績分析 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;color:var(--pri)}
+.stat span{font-size:13px;color:var(--mut)}
+.rate{display:flex;align-items:center;gap:8px;min-width:140px}
+.rate i{display:block;height:10px;border-radius:5px;background:var(--pri)}
+.rate .tr{flex:1;background:#e7eceb;border-radius:5px;overflow:hidden}
+.rate.lo i{background:#e57373}.rate.mid i{background:#ffb74d}
+.dist{display:flex;gap:4px;flex-wrap:wrap}
+.dist span{font-size:12px;border-radius:6px;padding:1px 6px;background:#f1f3f2;white-space:nowrap}
+.dist span.c{background:#e8f5e9;color:#2e7d32;font-weight:bold}
+.dist span.hot{background:#fdecea;color:#c62828}
+.qmarks{font-family:monospace;letter-spacing:1px;font-size:13px}
+.linkbox{display:flex;gap:8px;align-items:center}
+.linkbox input{height:42px;box-sizing:border-box}
+.qrwrap{display:flex;justify-content:center;margin:14px 0}
+@media(max-width:760px){.methods{grid-template-columns:1fr 1fr}}
+.method{border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+.method b{display:block;margin-bottom:4px}
+.method span{font-size:12px;color:var(--mut);line-height:1.5}
+.method.on{border-color:var(--pri);background:var(--pri2)}
+/* 按鈕：統一高度、外框、圖示與文字置中（<button> 與 <a> 一致） */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;height:42px;padding:0 16px;border:1.5px solid var(--pri);border-radius:8px;background:var(--pri);color:#fff;font-size:15px;line-height:1;white-space:nowrap;text-decoration:none;vertical-align:middle}
+.btn.sec{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.ghost{background:#fff;color:#4f5957;border:1.5px solid var(--line)}
+.btn.danger{background:#fff;color:var(--red);border:1.5px solid #e3b4b4}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btns>input,.btns>select{height:42px;box-sizing:border-box}
+.hint{font-size:13px;color:var(--mut);line-height:1.6}
+.hidden{display:none!important}
+.promptbox{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.promptbox ol{margin:6px 0 10px;padding-left:22px;line-height:1.8;font-size:14px}
+/* 編修畫面 */
+.edbar{position:sticky;top:52px;z-index:15;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;box-sizing:border-box;height:42px;border:1.5px solid var(--pri);border-radius:8px;overflow:hidden;vertical-align:middle}
+.seg button{display:inline-flex;align-items:center;gap:4px;border:0;background:#fff;color:var(--pri);padding:0 14px;font-size:15px;line-height:1;white-space:nowrap}
+.seg button+button{border-left:1px solid #cfe3e1}
+.seg button.on{background:var(--pri);color:#fff}
+.dirty{font-size:12px;color:var(--red)}
+.meta{max-width:230mm;margin:14px auto 0;padding:0 10px}
+.stage{padding:16px 10px 60px;overflow-x:auto}
+.it{position:relative;border-radius:6px;padding:2px 4px;margin:0 -4px}
+.editing .it:hover{background:#f2f8f7;outline:1px dashed #9cc}
+.tools{position:absolute;right:2px;top:-2px;display:none;gap:2px;z-index:5}
+.editing .it:hover>.tools,.editing .sec-title:hover .tools{display:flex}
+.tools button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-family:sans-serif;color:#333}
+.sec-title{position:relative}
+.sec-title .tools{top:2px}
+.addbar{margin:6px 0 10px;display:flex;gap:6px;align-items:center;font-family:sans-serif}
+.addbar select{width:auto;padding:4px 8px;font-size:13px}
+.addbar button{font-size:13px;padding:4px 10px;border-radius:6px;border:1px dashed var(--pri);background:#fff;color:var(--pri)}
+.addsec{text-align:center;margin:18px 0 0}
+/* 直接在頁面上編修 */
+.it.now,.editing .it.now:hover{background:#fffdf3;outline:2px solid #f0b429;border-radius:6px;padding:4px 8px;margin:8px -8px}
+.edtools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-family:"Noto Sans TC",sans-serif;font-size:12px;color:#555;
+  margin:0 0 6px;padding:4px 0;position:sticky;top:112px;z-index:6;background:#fffdf3;border-bottom:1px dashed #f0d28a}
+.edtools button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;font-size:12px;color:#333}
+.edtools button:hover{border-color:var(--pri)}
+.edtools button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.edtools button.ansb{color:#c62828;border-color:#e3b4b4}
+.edtools b{min-width:1.6em;text-align:center;font-weight:bold}
+.edtools .sep{width:1px;height:18px;background:#ddd;margin:0 4px}
+.edtools .h{color:#999;margin-left:4px}
+.ed{outline:1px dashed #d4b45c;outline-offset:1px;border-radius:3px;cursor:text}
+.ed:focus{outline:2px solid var(--pri);background:#fff}
+.ed:empty:before{content:attr(data-ph);color:#bbb}
+td.ed,th.ed{outline-offset:-3px}
+.mk{cursor:pointer;color:#c62828;font-weight:bold;padding:0 2px}
+.mk[data-on="0"]{color:#333;font-weight:normal}
+.it:not(.now){cursor:default}
+/* 學習單庫 */
+table.lib{width:100%;border-collapse:collapse;font-size:14px}
+table.lib th,table.lib td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:middle}
+table.lib th{color:var(--mut);font-weight:normal;font-size:13px}
+table.lib td .btns{gap:6px}
+table.lib td .btn{height:34px;padding:0 11px;font-size:13px}
+table.lib td .btns{gap:6px;flex-wrap:wrap}
+@media(max-width:760px){table.lib{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}table.lib td .btns{flex-wrap:nowrap}.edbar{top:0;position:static}.top h1{font-size:16px}.tabs button{padding:6px 9px}}
+/* 彈窗、讀取、提示 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto}
+.modal{background:#fff;border-radius:12px;width:min(720px,100%);padding:18px 20px}
+.modal h3{margin:0 0 12px;font-size:17px}
+.modal .grid{margin-bottom:12px}
+.loading{position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:15px;color:var(--pri)}
+.spin{width:42px;height:42px;border:4px solid var(--pri2);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:20px;z-index:70;font-size:14px}
+code.k{background:#f1f3f2;padding:1px 6px;border-radius:4px;font-size:13px}
+</style>
+<style>
+body{padding-bottom:30px}
+.pub-top{background:var(--pri);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.pub-top h1{font-size:18px;margin:0}
+.pub-top .sp{flex:1}
+.pub-top .btn{background:#fff;color:var(--pri);border-color:#fff;height:36px;font-size:14px}
+.pub-note{font-size:12.5px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="pub-top"><h1>📝 國語文學習單設計模組</h1><span class="pub-note">使用說明（公開頁面）</span><span class="sp"></span>
+  <a class="btn" data-app>🔒 進入系統（限本校帳號）</a></div>
+<div id="v-guide" class="wrap">
+  <div class="gd-hero">
+    <div>
+      <h2>國語文學習單設計模組｜使用說明</h2>
+      <p>上傳課文 → 選教學法或閱讀測驗 → AI 生成 → 直接在頁面上修改 → 列印、匯出 Word 或發布線上測驗。</p>
+    </div>
+    <a class="btn" data-app style="background:#fff;color:var(--pri)">🔒 開始使用（限本校帳號）→</a>
+  </div>
+
+  <div class="gd-access" data-acc>
+    <span>🏫</span>
+    <div><b>本系統限本校老師使用</b>：老師用的網址只開放 <code class="k">@dcps.tn.edu.tw</code> 學校帳號登入，校外人士與外部 AI 工具（如 Gemini、ChatGPT）都無法開啟，請勿把這個網址分享到校外。學生作答使用另一個網址，<b>不需登入</b>。
+      <a href="#g0">了解誰可以開啟 →</a></div>
+    <button class="gd-x" data-acc-close title="關閉登入與使用權限說明">✕ 關閉</button>
+  </div>
+
+  <div class="gd-flow">
+    <div class="gd-step"><span>📄</span><b>1 上傳課文</b><small>照片・PDF・Word・文字</small></div><i>➜</i>
+    <div class="gd-step"><span>🧭</span><b>2 選產出類型</b><small>學習單／閱讀測驗</small></div><i>➜</i>
+    <div class="gd-step"><span>✨</span><b>3 AI 生成</b><small>Gemini 或提示詞</small></div><i>➜</i>
+    <div class="gd-step"><span>✏️</span><b>4 頁面上編修</b><small>教用・學用切換</small></div><i>➜</i>
+    <div class="gd-step"><span>🖨</span><b>5 輸出／發布</b><small>PDF・Word・線上測驗</small></div>
+  </div>
+
+  <nav class="gd-toc">
+    <a href="#g0" id="accToc">〇、登入與使用權限</a><a href="#g1">一、製作學習單</a><a href="#g2">二、提示詞模式</a><a href="#g3">三、頁面上編修</a>
+    <a href="#g4">四、線上閱讀測驗</a><a href="#g5">五、學生作答</a><a href="#g6">六、成績與刪除</a><a href="#g7">七、保留期限與注意事項</a>
+  </nav>
+
+  <section class="card gd" id="g0" data-acc>
+    <h2><span class="step">〇</span>登入與使用權限<button class="gd-x" data-acc-close title="關閉登入與使用權限說明">✕ 關閉這段說明</button></h2>
+    <table class="lib gd-tb">
+      <thead><tr><th>誰</th><th>使用的網址</th><th>要登入嗎</th><th>可以做什麼</th></tr></thead>
+      <tbody>
+        <tr><td>🧑‍🏫 本校老師</td><td>老師用的系統網址（課發組提供）</td><td><b>要</b>，用 <code class="k">@dcps.tn.edu.tw</code> 學校帳號</td><td>製作學習單、閱讀測驗、看自己的成績</td></tr>
+        <tr><td>🧒 學生</td><td>老師發布的測驗連結或 QR Code（GitHub 網址）</td><td><b>不用</b>，只填班級、座號</td><td>作答、看成績與解析</td></tr>
+        <tr><td>🚫 校外人士、外部 AI</td><td>—</td><td>無法登入</td><td>打不開老師用的系統，看不到任何資料</td></tr>
+      </tbody>
+    </table>
+    <div class="gd-grid" style="margin-top:12px">
+      <div class="gd-card"><span>🔑</span><b>一定要用學校帳號</b><p>用個人 Gmail 開啟會顯示「沒有權限」。請改用學校帳號登入 Chrome 再開。</p></div>
+      <div class="gd-card"><span>👥</span><b>同時登入多個帳號容易出錯</b><p>若出現「無法開啟檔案」，請用只登入學校帳號的 Chrome 設定檔，或開無痕視窗只登入學校帳號。</p></div>
+      <div class="gd-card"><span>🤖</span><b>外部 AI 看不到畫面是正常的</b><p>Gemini、ChatGPT 等工具沒有學校帳號，無法開啟系統網址；需要時請截圖貼給它們。</p></div>
+      <div class="gd-card"><span>🔗</span><b>網址請勿外流</b><p>系統網址只在校內分享（如課發組業務整合頁面、校內群組），不要貼到公開網站或校外群組。</p></div>
+      <div class="gd-card"><span>🛡</span><b>為什麼要限制</b><p>保護學生成績與測驗答案，也避免外人用掉學校的 Gemini 額度。</p></div>
+      <div class="gd-card"><span>❓</span><b>打不開怎麼辦</b><p>確認已用學校帳號登入；仍無法開啟請洽課發組。</p></div>
+    </div>
+  </section>
+
+  <section class="card gd" id="g1">
+    <h2><span class="step">一</span>製作學習單</h2>
+    <div class="gd-row">
+      <ol>
+        <li><b>上傳課文</b>：在「新增」頁的步驟 1 拖曳或點選檔案。可上傳課文照片（含 iPhone 的 HEIC，會自動轉 JPG）、PDF、Word（.docx）或直接貼上文字。</li>
+        <li><b>沒有現成文章？</b>勾選「請 AI 依主題先寫一篇」，填主題、文體與字數即可。</li>
+        <li><b>選產出類型</b>：步驟 2 選「📝 國語文學習單」，再選教學法：MAPS 提問單、學思達講義、提問填空心智圖、閱讀理解策略（可勾選預測、連結、摘要、六何法、KWLQ、ORID…），或老師自訂版型。</li>
+        <li><b>填基本資料</b>：年級、課次課名、作者、設計者，補充要求可寫班級程度或想加的題型。</li>
+        <li><b>生成</b>：按「✨ AI 自動生成」（約 30～90 秒）；沒有 API Key 時改用「📋 產生提示詞」。</li>
+      </ol>
+      <figure><img data-g="g-new.jpg" alt="新增頁：上傳課文與選擇產出類型"><figcaption>新增頁：上傳課文、選擇產出類型與教學法</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card gd" id="g2">
+    <h2><span class="step">二</span>提示詞模式（不需 API Key）</h2>
+    <div class="gd-row">
+      <ol>
+        <li>按「📋 產生提示詞」，再按 <b>① 複製提示詞</b>。</li>
+        <li>按 <b>② 開啟 Gemini</b>（會自動再複製一次），在 Gemini 按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 貼上送出。</li>
+        <li>如果課文是照片或 PDF，要在 Gemini 的同一則訊息<b>附加那些檔案</b>。</li>
+        <li>Gemini 回覆黑色的<b>程式碼框</b>，按右上角的複製鈕 ⧉，貼回「貼上 AI 回覆的結果」框，按「匯入結果」。</li>
+      </ol>
+      <figure><img data-g="g-prompt.jpg" alt="提示詞模式：複製提示詞、開啟 Gemini、貼回結果"><figcaption>① 複製 ➜ ② 開啟 Gemini ➜ 貼回結果匯入</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card gd" id="g3">
+    <h2><span class="step">三</span>直接在頁面上編修學習單</h2>
+    <div class="gd-row">
+      <ol>
+        <li>滑鼠移到題目上按 <b>✎ 編輯</b>（或雙擊題目），黃色框內就能直接打字。</li>
+        <li><b>選取文字 → 按「標為答案」</b>：教用版顯示紅字，學用版自動變成空格；「取消答案」可還原。</li>
+        <li>工具列依題型提供：作答行數 －／＋、選擇題點 □ 設正確答案、表格加減列欄、心智圖加分支。</li>
+        <li>按 ✓ 完成、<kbd>Esc</kbd> 或點題目外面結束編輯；↑↓ 移動、⧉ 複製、✕ 刪除。</li>
+        <li>上方切換 <b>教用版／學用版</b> 預覽，按 💾 儲存（<kbd>Ctrl</kbd>+<kbd>S</kbd>）。</li>
+        <li>輸出：🖨 列印／存 PDF（A4、標楷體）或 ⬇ 匯出 Word。</li>
+      </ol>
+      <figure><img data-g="g-edit.jpg" alt="在頁面上編修題目，黃色框為編輯中"><figcaption>黃色框為編輯中的題目，上方是編輯工具列</figcaption></figure>
+    </div>
+    <div class="gd-row two">
+      <figure><img data-g="g-teacher.jpg" alt="教用版：答案以紅字顯示"><figcaption>教用版：答案紅字</figcaption></figure>
+      <figure><img data-g="g-student.jpg" alt="學用版：答案變成空格"><figcaption>學用版：自動變成空格與作答線</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card gd" id="g4">
+    <h2><span class="step">四</span>線上閱讀測驗</h2>
+    <div class="gd-row">
+      <ol>
+        <li>步驟 2 選「✅ 線上閱讀測驗」，設定三個閱讀歷程的題數：<b>擷取與檢索、統整與解釋、省思與評鑑</b>，並勾選可用題型。</li>
+        <li>AI 會把文章分成<b>一段一段</b>，每段後面接這段的題目，最後是「全文統整」題；每題附<b>文本證據、解析與誘答類型</b>。</li>
+        <li>在測驗編修頁可改題目、選項、正確答案、對應段落；「命題檢核」會提醒答案位置是否平均、正確答案是否總是最長、哪一段沒有題目。</li>
+        <li>按 <b>🚀 發布</b> 取得學生連結與 QR Code（可放大投影）；👁 預覽學生畫面不會留下紀錄。</li>
+        <li>也可列印紙本 🖨 學生卷／教師卷。</li>
+      </ol>
+      <figure><img data-g="g-quizset.jpg" alt="閱讀測驗設定：三個閱讀歷程的題數"><figcaption>設定閱讀歷程題數與題型</figcaption></figure>
+    </div>
+    <div class="gd-row two">
+      <figure><img data-g="g-quizedit.jpg" alt="測驗編修與命題檢核"><figcaption>測驗編修與命題檢核</figcaption></figure>
+      <figure><img data-g="g-qr.jpg" alt="發布後的學生連結與 QR Code"><figcaption>發布：學生連結與 QR Code</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card gd" id="g5">
+    <h2><span class="step">五</span>學生作答</h2>
+    <div class="gd-row">
+      <ol>
+        <li>學生用平板掃 QR Code 或點連結，<b>只輸入班級與座號</b>（不需姓名、不需登入）。</li>
+        <li>讀一段、答一段；上方有作答進度條，最後按「交卷」。</li>
+        <li>交卷後立即看到分數；若老師有開啟，會顯示正確答案、文章證據與解析，方便當堂檢討。</li>
+      </ol>
+    </div>
+    <div class="gd-row two">
+      <figure><img data-g="g-stu0.jpg" alt="學生輸入班級與座號"><figcaption>輸入班級、座號就能開始</figcaption></figure>
+      <figure><img data-g="g-stu.jpg" alt="學生作答頁：讀一段、答一段"><figcaption>讀一段、答一段</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card gd" id="g6">
+    <h2><span class="step">六</span>成績分析、下載與刪除</h2>
+    <div class="gd-row">
+      <ol>
+        <li>到「測驗管理」按 <b>📊 成績</b>：平均分數、三個閱讀歷程的答對率、每題答對率與選項分布。</li>
+        <li>紅色標示「最多人選的錯誤選項」與它的誘答類型（如過度推論、偷換概念），可作為補救教學重點。</li>
+        <li>可篩選班級；按 <b>⬇ 下載成績與試題分析（CSV）</b> 保存，檔案含成績、試題分析與完整題目解析。</li>
+        <li>檢討完畢按 <b>🗑 刪除題目與成績</b>：系統會先請你下載，勾選「我已下載並保存成績」後才能刪除。</li>
+      </ol>
+      <figure><img data-g="g-res.jpg" alt="成績與試題分析頁"><figcaption>成績與試題分析</figcaption></figure>
+    </div>
+    <div class="gd-row two">
+      <figure><img data-g="g-del.jpg" alt="刪除前先下載成績的確認視窗"><figcaption>刪除前會先請你下載成績</figcaption></figure>
+      <div class="gd-note">
+        <b>小提醒</b>
+        <p>同一份測驗要給其他班級使用，到期後在「測驗管理」按「重新開放」可再延長 3 天。</p>
+        <p>想改成下一課？按「複製」就能以現有測驗為基礎修改。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card gd" id="g7">
+    <h2><span class="step">七</span>保留期限與注意事項</h2>
+    <div class="gd-grid">
+      <div class="gd-card"><span>🕒</span><b>學習單保留 3 天</b><p>從建立起 3 天後自動刪除。請在期限內「列印／存 PDF」或「匯出 Word」保存。</p></div>
+      <div class="gd-card"><span>⏳</span><b>線上測驗開放 3 天</b><p>到期後學生無法作答。有成績的測驗不會自動刪除，請下載成績後自行刪除；沒人作答的會自動清除。</p></div>
+      <div class="gd-card"><span>🔒</span><b>只看得到自己的</b><p>學習單庫、測驗與成績都只有建立的老師看得到。</p></div>
+      <div class="gd-card"><span>🧑‍🏫</span><b>AI 內容請審閱</b><p>AI 生成的題目、答案與文章，請老師確認無誤後再發給學生。</p></div>
+      <div class="gd-card"><span>🏫</span><b>限本校學校帳號</b><p>老師用的網址只開放 @dcps.tn.edu.tw 帳號；同時登入多個 Google 帳號可能無法開啟，請用只登入學校帳號的 Chrome 設定檔或無痕視窗。</p></div>
+      <div class="gd-card"><span>🙈</span><b>不收集學生姓名</b><p>線上測驗只記錄班級、座號與作答內容。</p></div>
+    </div>
+  </section>
+
+  <div style="text-align:center;margin:10px 0 40px"><a class="btn" data-app>🔒 開始使用系統（限本校學校帳號登入）→</a></div>
+</div>
+<div class="toast hidden" id="toastBox"></div>
+<script>
+/* ================================================================
+ * 系統網址（老師用，限 @dcps.tn.edu.tw 網域）
+ * 部署網址若更換，改這一行即可
+ * ================================================================ */
+const APP_URL = 'https://script.google.com/a/macros/dcps.tn.edu.tw/s/AKfycbx6c3iu0ihBlMvqcSlYa5dPHIs9kibYnd7ru0LzgjdDKZrd-aam6IjyVS2uMiD8HQ/exec';
+const GUIDE_IMG = 'guide/';
+const GUIDE_VER = '2';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m, ms) { const d = $('#toastBox'); d.textContent = m; d.classList.remove('hidden'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.add('hidden'), ms || 2600); }
+$$('[data-app]').forEach(a => { a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener'; });
+$$('#v-guide img[data-g]').forEach(img => {
+  img.loading = 'lazy';
+  img.onerror = () => img.closest('figure').classList.add('noimg');
+  img.src = GUIDE_IMG + img.dataset.g + '?v=' + GUIDE_VER;
+  img.onclick = () => {
+    const z = document.createElement('div'); z.className = 'gd-zoom';
+    z.innerHTML = `<p>${esc(img.alt)}　（點任意處關閉）</p><img src="${img.src}" alt="${esc(img.alt)}">`;
+    z.onclick = () => z.remove(); document.body.appendChild(z);
+  };
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.gd-zoom').forEach(z => z.remove()); });
+function setAcc(show) {
+  $$('[data-acc]').forEach(el => el.classList.toggle('hidden', !show));
+  try { show ? localStorage.removeItem('wsd_acc_hide') : localStorage.setItem('wsd_acc_hide', '1'); } catch (e) {}
+}
+$$('[data-acc-close]').forEach(b => b.onclick = () => { setAcc(false); toast('已關閉登入與使用權限說明（點目錄的「〇、登入與使用權限」可再打開）', 4000); });
+try { if (localStorage.getItem('wsd_acc_hide')) $$('[data-acc]').forEach(el => el.classList.add('hidden')); } catch (e) {}
+$$('.gd-toc a').forEach(a => a.onclick = e => {
+  e.preventDefault();
+  if (a.id === 'accToc') setAcc(true);
+  const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
