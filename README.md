@@ -9,4 +9,4 @@
 
 ## 使用說明（公開）
 - 任何人都可以看：`https://dcpscur-hue.github.io/reading-quiz/guide.html`
-- 系統本身限本校 `@dcps.tn.edu.tw` 學校帳號登入使用。
+- 系統免登入使用；學習單與測驗題目存在老師自己的瀏覽器，線上測驗只在伺服器暫存最多 6 小時，不建立試算表。

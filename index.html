@@ -241,7 +241,7 @@ function boot(p) {
   if (!S.id) { $('#app').innerHTML = '<div class="center"><div class="card"><h2>缺少測驗代碼</h2><p>請用老師提供的連結或 QR Code 開啟。</p></div></div>'; return; }
   call('getQuizForStudent', S.id).then(qz => {
     if (qz.closed) {
-      $('#app').innerHTML = `<div class="center"><div class="card"><h2>${esc(qz.title)}</h2><p>${qz.expired ? '這份測驗已經結束（題目只保留 3 天）。' : '這份測驗目前沒有開放作答，請詢問老師。'}</p></div></div>`;
+      $('#app').innerHTML = `<div class="center"><div class="card"><h2>測驗已結束</h2><p>這份測驗已經結束（老師已關閉，或超過開放時間）。如需作答請詢問老師。</p></div></div>`;
       return;
     }
     S.qz = qz; startView();

@@ -228,21 +228,21 @@ body{padding-bottom:30px}
 </head>
 <body>
 <div class="pub-top"><h1>📝 國語文學習單設計模組</h1><span class="pub-note">使用說明（公開頁面）</span><span class="sp"></span>
-  <a class="btn" data-app>🔒 進入系統（限本校帳號）</a></div>
+  <a class="btn" data-app>進入系統</a></div>
 <div id="v-guide" class="wrap">
   <div class="gd-hero">
     <div>
       <h2>國語文學習單設計模組｜使用說明</h2>
       <p>上傳課文 → 選教學法或閱讀測驗 → AI 生成 → 直接在頁面上修改 → 列印、匯出 Word 或發布線上測驗。</p>
     </div>
-    <a class="btn" data-app style="background:#fff;color:var(--pri)">🔒 開始使用（限本校帳號）→</a>
+    <a class="btn" data-app style="background:#fff;color:var(--pri)">開始使用 →</a>
   </div>
 
   <div class="gd-access" data-acc>
-    <span>🏫</span>
-    <div><b>本系統限本校老師使用</b>：老師用的網址只開放 <code class="k">@dcps.tn.edu.tw</code> 學校帳號登入，校外人士與外部 AI 工具（如 Gemini、ChatGPT）都無法開啟，請勿把這個網址分享到校外。學生作答使用另一個網址，<b>不需登入</b>。
-      <a href="#g0">了解誰可以開啟 →</a></div>
-    <button class="gd-x" data-acc-close title="關閉登入與使用權限說明">✕ 關閉</button>
+    <span>🔓</span>
+    <div><b>免登入、免授權，資料不上雲端</b>：老師打開網址就能使用；學習單與測驗題目存在<b>你這台電腦的瀏覽器</b>，線上測驗只在伺服器暫存最多 6 小時，關閉時可把成績下載到本機。AI 使用<b>你自己的 Gemini</b>。
+      <a href="#g0">了解資料存放方式 →</a></div>
+    <button class="gd-x" data-acc-close title="關閉這段說明">✕ 關閉</button>
   </div>
 
   <div class="gd-flow">
@@ -254,27 +254,29 @@ body{padding-bottom:30px}
   </div>
 
   <nav class="gd-toc">
-    <a href="#g0" id="accToc">〇、登入與使用權限</a><a href="#g1">一、製作學習單</a><a href="#g2">二、提示詞模式</a><a href="#g3">三、頁面上編修</a>
-    <a href="#g4">四、線上閱讀測驗</a><a href="#g5">五、學生作答</a><a href="#g6">六、成績與刪除</a><a href="#g7">七、保留期限與注意事項</a>
+    <a href="#g0" id="accToc">〇、使用方式與資料存放</a><a href="#g1">一、製作學習單</a><a href="#g2">二、提示詞模式</a><a href="#g3">三、頁面上編修</a>
+    <a href="#g4">四、線上閱讀測驗</a><a href="#g5">五、學生作答</a><a href="#g6">六、成績與關閉</a><a href="#g7">七、保留期限與注意事項</a>
   </nav>
 
   <section class="card gd" id="g0" data-acc>
-    <h2><span class="step">〇</span>登入與使用權限<button class="gd-x" data-acc-close title="關閉登入與使用權限說明">✕ 關閉這段說明</button></h2>
+    <h2><span class="step">〇</span>使用方式與資料存放<button class="gd-x" data-acc-close title="關閉這段說明">✕ 關閉這段說明</button></h2>
     <table class="lib gd-tb">
-      <thead><tr><th>誰</th><th>使用的網址</th><th>要登入嗎</th><th>可以做什麼</th></tr></thead>
+      <thead><tr><th>項目</th><th>存在哪裡</th><th>保留多久</th><th>誰看得到</th></tr></thead>
       <tbody>
-        <tr><td>🧑‍🏫 本校老師</td><td>老師用的系統網址（課發組提供）</td><td><b>要</b>，用 <code class="k">@dcps.tn.edu.tw</code> 學校帳號</td><td>製作學習單、閱讀測驗、看自己的成績</td></tr>
-        <tr><td>🧒 學生</td><td>老師發布的測驗連結或 QR Code（GitHub 網址）</td><td><b>不用</b>，只填班級、座號</td><td>作答、看成績與解析</td></tr>
-        <tr><td>🚫 校外人士、外部 AI</td><td>—</td><td>無法登入</td><td>打不開老師用的系統，看不到任何資料</td></tr>
+        <tr><td>📝 學習單</td><td>這台電腦的瀏覽器</td><td>3 天後自動刪除</td><td>只有這台電腦</td></tr>
+        <tr><td>✅ 測驗題目</td><td>這台電腦的瀏覽器；發布時暫存到伺服器</td><td>伺服器最多 6 小時，關閉即刪除</td><td>學生只看得到題目，看不到答案</td></tr>
+        <tr><td>📊 學生成績</td><td>伺服器暫存（不建立試算表）</td><td>關閉測驗或 6 小時後刪除</td><td>只有出題的這台電腦</td></tr>
+        <tr><td>⬇ 下載的成績檔</td><td>老師自己的電腦</td><td>由老師自行保管</td><td>老師本人</td></tr>
+        <tr><td>🔑 Gemini API Key</td><td>這台電腦的瀏覽器</td><td>按「清除」為止</td><td>只有這台電腦，不經過學校伺服器</td></tr>
       </tbody>
     </table>
     <div class="gd-grid" style="margin-top:12px">
-      <div class="gd-card"><span>🔑</span><b>一定要用學校帳號</b><p>用個人 Gmail 開啟會顯示「沒有權限」。請改用學校帳號登入 Chrome 再開。</p></div>
-      <div class="gd-card"><span>👥</span><b>同時登入多個帳號容易出錯</b><p>若出現「無法開啟檔案」，請用只登入學校帳號的 Chrome 設定檔，或開無痕視窗只登入學校帳號。</p></div>
-      <div class="gd-card"><span>🤖</span><b>外部 AI 看不到畫面是正常的</b><p>Gemini、ChatGPT 等工具沒有學校帳號，無法開啟系統網址；需要時請截圖貼給它們。</p></div>
-      <div class="gd-card"><span>🔗</span><b>網址請勿外流</b><p>系統網址只在校內分享（如課發組業務整合頁面、校內群組），不要貼到公開網站或校外群組。</p></div>
-      <div class="gd-card"><span>🛡</span><b>為什麼要限制</b><p>保護學生成績與測驗答案，也避免外人用掉學校的 Gemini 額度。</p></div>
-      <div class="gd-card"><span>❓</span><b>打不開怎麼辦</b><p>確認已用學校帳號登入；仍無法開啟請洽課發組。</p></div>
+      <div class="gd-card"><span>🔓</span><b>不用登入</b><p>老師、學生打開網址就能用，不用記學校帳號密碼，也不會跳出授權畫面。</p></div>
+      <div class="gd-card"><span>🤖</span><b>用自己的 Gemini</b><p>「產生提示詞」貼到自己的 Gemini 網頁即可（免費、免 Key）；想一鍵生成，可在「設定」填入自己的 API Key。</p></div>
+      <div class="gd-card"><span>💻</span><b>在同一台電腦管理</b><p>題目與管理權都在出題的電腦；換電腦就看不到成績、也不能關閉測驗，請在同一台電腦完成檢討。</p></div>
+      <div class="gd-card"><span>🧹</span><b>清除瀏覽器資料會不見</b><p>清除瀏覽紀錄、使用無痕視窗，學習單與測驗都會消失。重要的請列印、匯出 Word，或在學習單庫「下載備份」。</p></div>
+      <div class="gd-card"><span>🙈</span><b>不收集學生姓名</b><p>學生只填班級、座號；系統不建立試算表、不在雲端保存成績。</p></div>
+      <div class="gd-card"><span>🖥</span><b>公用電腦</b><p>用完請到「設定」清除自己的 API Key，並刪除學習單庫中不需要的資料。</p></div>
     </div>
   </section>
 
@@ -286,14 +288,14 @@ body{padding-bottom:30px}
         <li><b>沒有現成文章？</b>勾選「請 AI 依主題先寫一篇」，填主題、文體與字數即可。</li>
         <li><b>選產出類型</b>：步驟 2 選「📝 國語文學習單」，再選教學法：MAPS 提問單、學思達講義、提問填空心智圖、閱讀理解策略（可勾選預測、連結、摘要、六何法、KWLQ、ORID…），或老師自訂版型。</li>
         <li><b>填基本資料</b>：年級、課次課名、作者、設計者，補充要求可寫班級程度或想加的題型。</li>
-        <li><b>生成</b>：按「✨ AI 自動生成」（約 30～90 秒）；沒有 API Key 時改用「📋 產生提示詞」。</li>
+        <li><b>生成</b>：按「📋 產生提示詞」貼到你自己的 Gemini（免費、免 Key）；若已在「設定」填入自己的 API Key，可按「✨ AI 自動生成」（約 30～90 秒）。</li>
       </ol>
       <figure><img data-g="g-new.jpg" alt="新增頁：上傳課文與選擇產出類型"><figcaption>新增頁：上傳課文、選擇產出類型與教學法</figcaption></figure>
     </div>
   </section>
 
   <section class="card gd" id="g2">
-    <h2><span class="step">二</span>提示詞模式（不需 API Key）</h2>
+    <h2><span class="step">二</span>提示詞模式（用你自己的 Gemini，不需 API Key）</h2>
     <div class="gd-row">
       <ol>
         <li>按「📋 產生提示詞」，再按 <b>① 複製提示詞</b>。</li>
@@ -313,7 +315,7 @@ body{padding-bottom:30px}
         <li><b>選取文字 → 按「標為答案」</b>：教用版顯示紅字，學用版自動變成空格；「取消答案」可還原。</li>
         <li>工具列依題型提供：作答行數 －／＋、選擇題點 □ 設正確答案、表格加減列欄、心智圖加分支。</li>
         <li>按 ✓ 完成、<kbd>Esc</kbd> 或點題目外面結束編輯；↑↓ 移動、⧉ 複製、✕ 刪除。</li>
-        <li>上方切換 <b>教用版／學用版</b> 預覽，按 💾 儲存（<kbd>Ctrl</kbd>+<kbd>S</kbd>）。</li>
+        <li>上方切換 <b>教用版／學用版</b> 預覽，按 💾 儲存到這台電腦（<kbd>Ctrl</kbd>+<kbd>S</kbd>）。</li>
         <li>輸出：🖨 列印／存 PDF（A4、標楷體）或 ⬇ 匯出 Word。</li>
       </ol>
       <figure><img data-g="g-edit.jpg" alt="在頁面上編修題目，黃色框為編輯中"><figcaption>黃色框為編輯中的題目，上方是編輯工具列</figcaption></figure>
@@ -331,7 +333,7 @@ body{padding-bottom:30px}
         <li>步驟 2 選「✅ 線上閱讀測驗」，設定三個閱讀歷程的題數：<b>擷取與檢索、統整與解釋、省思與評鑑</b>，並勾選可用題型。</li>
         <li>AI 會把文章分成<b>一段一段</b>，每段後面接這段的題目，最後是「全文統整」題；每題附<b>文本證據、解析與誘答類型</b>。</li>
         <li>在測驗編修頁可改題目、選項、正確答案、對應段落；「命題檢核」會提醒答案位置是否平均、正確答案是否總是最長、哪一段沒有題目。</li>
-        <li>按 <b>🚀 發布</b> 取得學生連結與 QR Code（可放大投影）；👁 預覽學生畫面不會留下紀錄。</li>
+        <li>按 <b>🚀 發布</b> 取得學生連結與 QR Code（可放大投影），開放 6 小時；👁 預覽學生畫面不會留下紀錄。</li>
         <li>也可列印紙本 🖨 學生卷／教師卷。</li>
       </ol>
       <figure><img data-g="g-quizset.jpg" alt="閱讀測驗設定：三個閱讀歷程的題數"><figcaption>設定閱讀歷程題數與題型</figcaption></figure>
@@ -358,39 +360,37 @@ body{padding-bottom:30px}
   </section>
 
   <section class="card gd" id="g6">
-    <h2><span class="step">六</span>成績分析、下載與刪除</h2>
+    <h2><span class="step">六</span>成績、錯題檢討與關閉測驗</h2>
     <div class="gd-row">
       <ol>
         <li>到「測驗管理」按 <b>📊 成績</b>：平均分數、三個閱讀歷程的答對率、每題答對率與選項分布。</li>
-        <li>紅色標示「最多人選的錯誤選項」與它的誘答類型（如過度推論、偷換概念），可作為補救教學重點。</li>
-        <li>可篩選班級；按 <b>⬇ 下載成績與試題分析（CSV）</b> 保存，檔案含成績、試題分析與完整題目解析。</li>
-        <li>檢討完畢按 <b>🗑 刪除題目與成績</b>：系統會先請你下載，勾選「我已下載並保存成績」後才能刪除。</li>
+        <li>紅色標示「最多人選的錯誤選項」與它的誘答類型（如過度推論、偷換概念），就是<b>錯題檢討</b>的重點。</li>
+        <li>可篩選班級；隨時可按 <b>⬇ 下載成績與錯題檢討（CSV）</b>。</li>
+        <li>檢討完畢按 <b>🔒 關閉測驗</b>，系統會問：<b>要不要把成績下載到這台電腦？</b>選「下載後關閉」或「不用下載，直接關閉」。</li>
+        <li>關閉後，伺服器上的題目與作答<b>立即刪除</b>；題目仍保留在你的電腦，下次可「再次發布」給其他班級。</li>
+        <li>超過 6 小時沒關閉，伺服器資料也會自動清除，<b>請在時限內下載</b>。</li>
       </ol>
-      <figure><img data-g="g-res.jpg" alt="成績與試題分析頁"><figcaption>成績與試題分析</figcaption></figure>
+      <figure><img data-g="g-res.jpg" alt="成績與試題分析頁"><figcaption>成績與錯題檢討</figcaption></figure>
     </div>
     <div class="gd-row two">
-      <figure><img data-g="g-del.jpg" alt="刪除前先下載成績的確認視窗"><figcaption>刪除前會先請你下載成績</figcaption></figure>
-      <div class="gd-note">
-        <b>小提醒</b>
-        <p>同一份測驗要給其他班級使用，到期後在「測驗管理」按「重新開放」可再延長 3 天。</p>
-        <p>想改成下一課？按「複製」就能以現有測驗為基礎修改。</p>
-      </div>
+      <figure><img data-g="g-qlib.jpg" alt="測驗管理：看成績、關閉測驗"><figcaption>測驗管理：看成績、關閉測驗</figcaption></figure>
+      <figure><img data-g="g-close.jpg" alt="關閉測驗時詢問要不要下載成績"><figcaption>關閉時詢問要不要下載成績</figcaption></figure>
     </div>
   </section>
 
   <section class="card gd" id="g7">
     <h2><span class="step">七</span>保留期限與注意事項</h2>
     <div class="gd-grid">
-      <div class="gd-card"><span>🕒</span><b>學習單保留 3 天</b><p>從建立起 3 天後自動刪除。請在期限內「列印／存 PDF」或「匯出 Word」保存。</p></div>
-      <div class="gd-card"><span>⏳</span><b>線上測驗開放 3 天</b><p>到期後學生無法作答。有成績的測驗不會自動刪除，請下載成績後自行刪除；沒人作答的會自動清除。</p></div>
-      <div class="gd-card"><span>🔒</span><b>只看得到自己的</b><p>學習單庫、測驗與成績都只有建立的老師看得到。</p></div>
+      <div class="gd-card"><span>🕒</span><b>學習單保留 3 天</b><p>存在這台電腦的瀏覽器，3 天後自動刪除。請在期限內「列印／存 PDF」或「匯出 Word」，或「下載備份」。</p></div>
+      <div class="gd-card"><span>⏳</span><b>線上測驗開放 6 小時</b><p>適合一節課或當天使用；檢討完就「關閉測驗」，關閉前可下載成績。</p></div>
+      <div class="gd-card"><span>☁</span><b>不存雲端</b><p>系統不建立試算表，也不在雲端保存學習單與成績；成績只會在你選擇下載時存到你的電腦。</p></div>
       <div class="gd-card"><span>🧑‍🏫</span><b>AI 內容請審閱</b><p>AI 生成的題目、答案與文章，請老師確認無誤後再發給學生。</p></div>
-      <div class="gd-card"><span>🏫</span><b>限本校學校帳號</b><p>老師用的網址只開放 @dcps.tn.edu.tw 帳號；同時登入多個 Google 帳號可能無法開啟，請用只登入學校帳號的 Chrome 設定檔或無痕視窗。</p></div>
-      <div class="gd-card"><span>🙈</span><b>不收集學生姓名</b><p>線上測驗只記錄班級、座號與作答內容。</p></div>
+      <div class="gd-card"><span>🔁</span><b>其他班要用</b><p>關閉後在「測驗管理」按「再次發布」，會產生新的連結，再開放 6 小時。</p></div>
+      <div class="gd-card"><span>⚠️</span><b>暫存可能提前清除</b><p>伺服器暫存在極少數情況下可能提前清除；重要的成績請在檢討後立即下載。</p></div>
     </div>
   </section>
 
-  <div style="text-align:center;margin:10px 0 40px"><a class="btn" data-app>🔒 開始使用系統（限本校學校帳號登入）→</a></div>
+  <div style="text-align:center;margin:10px 0 40px"><a class="btn" data-app>開始使用系統 →</a></div>
 </div>
 <div class="toast hidden" id="toastBox"></div>
 <script>
@@ -398,9 +398,9 @@ body{padding-bottom:30px}
  * 系統網址（老師用，限 @dcps.tn.edu.tw 網域）
  * 部署網址若更換，改這一行即可
  * ================================================================ */
-const APP_URL = 'https://script.google.com/a/macros/dcps.tn.edu.tw/s/AKfycbx6c3iu0ihBlMvqcSlYa5dPHIs9kibYnd7ru0LzgjdDKZrd-aam6IjyVS2uMiD8HQ/exec';
+const APP_URL = 'https://script.google.com/macros/s/AKfycbx6c3iu0ihBlMvqcSlYa5dPHIs9kibYnd7ru0LzgjdDKZrd-aam6IjyVS2uMiD8HQ/exec';
 const GUIDE_IMG = 'guide/';
-const GUIDE_VER = '2';
+const GUIDE_VER = '3';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
