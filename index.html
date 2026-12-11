@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線上閱讀測驗</title>
+<style>
+:root{--pri:#1f8a83;--pri2:#e3f4f2;--ink:#1d2423;--mut:#66706e;--line:#dde4e2;--bg:#f2f6f5;--ok:#2e7d32;--okbg:#e8f5e9;--ng:#c62828;--ngbg:#fdecea;--paper:#fbf8f1;--paperline:#e6dcc6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:17px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+.hidden{display:none!important}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar h1{font-size:17px;margin:0;flex:1;min-width:10em}
+.prog{display:flex;align-items:center;gap:8px;color:var(--pri);font-size:15px;white-space:nowrap}
+.prog .track{width:180px;height:12px;border-radius:6px;background:#c9ece8;overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.who{color:var(--mut);font-size:15px;white-space:nowrap}
+.preview{background:#fff4d6;color:#7a5a00;text-align:center;font-size:14px;padding:6px}
+.center{max-width:520px;margin:40px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.card h2{margin:0 0 6px;font-size:22px}
+.mut{color:var(--mut);font-size:15px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.fields label{font-size:14px;color:var(--mut)}
+.fields input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:20px;text-align:center}
+.fields input:focus{outline:none;border-color:var(--pri)}
+.big{width:100%;padding:14px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:19px;font-weight:bold}
+.big:disabled{opacity:.5}
+.err{color:var(--ng);font-size:15px;min-height:1.4em;margin-top:8px}
+.main{max-width:860px;margin:0 auto;padding:16px 16px 70px}
+/* 段落：讀一段、答一段 */
+.seg{margin-bottom:22px}
+.seg-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--pri);font-weight:bold;font-size:15px}
+.seg-h:before{content:"";width:6px;height:18px;border-radius:3px;background:var(--pri)}
+.passage{background:var(--paper);border:1px solid var(--paperline);border-radius:14px;padding:18px 22px;margin-bottom:10px}
+.passage p{font-family:"標楷體","DFKai-SB","BiauKai","Kaiti TC",serif;font-size:21px;line-height:2;margin:0}
+.passage p+p{margin-top:8px}
+.passage .ttl{text-align:center;font-weight:bold;font-size:23px;font-family:"標楷體","DFKai-SB","BiauKai","Kaiti TC",serif;margin-bottom:2px}
+.passage .au{text-align:center;color:var(--mut);font-size:14px;margin-bottom:8px}
+details.full{margin-bottom:10px}
+details.full summary{cursor:pointer;color:var(--pri);font-size:15px;padding:6px 0}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.q .stem{font-size:18px;margin-bottom:8px}
+.q .stem b{color:var(--pri);margin-right:4px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid transparent;border-radius:10px;cursor:pointer;margin:2px 0}
+.opt:hover{background:#f4f8f7}
+.opt .dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #9aa6a4;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;color:#5f6b69;margin-top:1px}
+.opt.on{background:var(--pri2);border-color:var(--pri)}
+.opt.on .dot{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--ngbg);border-color:var(--ng)}
+.opt.wrong .dot{background:var(--ng);border-color:var(--ng);color:#fff}
+.result{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;margin-bottom:18px}
+.score{font-size:64px;font-weight:bold;color:var(--pri);line-height:1.1}
+.score small{font-size:22px}
+.mark{display:inline-block;font-size:13px;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:bold}
+.mark.ok{background:var(--okbg);color:var(--ok)}
+.mark.ng{background:var(--ngbg);color:var(--ng)}
+.exp{margin-top:10px;background:#f7f9f9;border-left:4px solid var(--pri);padding:10px 14px;font-size:15.5px;border-radius:0 8px 8px 0}
+.exp div+div{margin-top:4px}
+.loading{text-align:center;padding:60px 20px;color:var(--pri)}
+.spin{width:40px;height:40px;border:4px solid var(--pri2);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:640px){.prog .track{width:90px}.passage p{font-size:19px}.who{display:none}}
+</style>
+</head>
+<body>
+<div id="pv" class="preview hidden">👁 預覽模式：作答不會被記錄</div>
+<div id="app"><div class="loading"><div class="spin"></div>載入測驗中……</div></div>
+
+<script>
+/* ================================================================
+ * 放到 GitHub Pages 時：把下面的 API_URL 換成「所有人」存取的
+ * Apps Script 部署網址（https://script.google.com/macros/s/……/exec）
+ * 由 Apps Script 直接提供這個頁面時，不用改。
+ * ================================================================ */
+const API_URL = '';
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = 'ABCDEFGH';
+const S = { id: '', preview: false, api: '', qz: null, groups: [], optOrder: {}, ans: {}, info: {}, t0: 0 };
+const IN_GAS = !!(window.google && google.script && google.script.run);
+
+/* 在 Apps Script 內用 google.script.run；在 GitHub 上用 fetch 呼叫 API */
+function call(fn, ...args) {
+  if (IN_GAS) return new Promise((res, rej) => google.script.run.withSuccessHandler(res)
+    .withFailureHandler(e => rej(e && e.message ? e : new Error(String(e))))[fn](...args));
+  if (!S.api) return Promise.reject(new Error('作答頁尚未設定 API 網址，請通知老師'));
+  const req = fn === 'getQuizForStudent'
+    ? fetch(S.api + '?api=quiz&id=' + encodeURIComponent(args[0]))
+    : fetch(S.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'submit', id: args[0], info: args[1], ans: args[2], seconds: args[3], preview: args[4] }) });
+  return req.then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || '伺服器錯誤'); return j.data; })
+    .catch(e => { throw new Error(/fetch|network|Failed/i.test(e.message) ? '連線失敗，請檢查網路後再試一次' : e.message); });
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+function paras() { return String((S.qz.article || {}).text || '').split(/\n+/).map(s => s.trim()).filter(Boolean); }
+function fullArticle() {
+  const a = S.qz.article || {};
+  return `<div class="ttl">${esc(a.title || '')}</div>${a.author ? `<div class="au">${esc(a.author)}</div>` : ''}${paras().map(p => `<p>${esc(p)}</p>`).join('')}`;
+}
+/* 依段落分組：每段後面接該段的題目；seg=0 的題目放最後「全文統整」 */
+function buildGroups() {
+  const P = paras(), st = S.qz.settings || {}, qs = S.qz.questions.slice();
+  const by = {};
+  qs.forEach(q => { const s = q.seg >= 1 && q.seg <= P.length ? q.seg : 0; (by[s] = by[s] || []).push(q); });
+  /* 沒有題目的段落併到下一個有題目的段落前面，讓學生讀到完整內容 */
+  let pend = [];
+  const out = [];
+  P.forEach((p, i) => {
+    pend.push({ n: i + 1, text: p });
+    if (by[i + 1]) { out.push({ seg: i + 1, texts: pend, qs: by[i + 1] }); pend = []; }
+  });
+  if (by[0] || pend.length) out.push({ seg: 0, texts: pend, qs: by[0] || [] });
+  out.forEach(g => { if (st.shuffleQ) g.qs = shuffle(g.qs); });
+  S.groups = out.filter(g => g.qs.length || g.texts.length);
+}
+
+/* ---------- 開始畫面 ---------- */
+function startView() {
+  const qz = S.qz, saved = store('quiz_who') || {};
+  $('#app').innerHTML = `<div class="center"><div class="card">
+    <div class="mut">線上閱讀測驗</div>
+    <h2>${esc(qz.title)}</h2>
+    <div class="mut">文章：${esc((qz.article && qz.article.title) || '')}　｜　共 ${qz.questions.length} 題</div>
+    <div class="fields">
+      <div><label>班級</label><input id="cls" inputmode="numeric" maxlength="8" placeholder="例：501" value="${esc(saved.cls || '')}"></div>
+      <div><label>座號</label><input id="seat" inputmode="numeric" maxlength="4" placeholder="例：7" value="${esc(saved.seat || '')}"></div>
+    </div>
+    <button class="big" id="go">開始作答</button>
+    <div class="err" id="err"></div>
+    <p class="mut" style="margin:10px 0 0">📖 文章會一段一段出現，每讀完一段就回答這一段的問題。答案都能在文章裡找到證據喔！</p>
+    <p class="mut" style="margin:6px 0 0;font-size:13px">本測驗不需輸入姓名，只記錄班級與座號。</p>
+  </div></div>`;
+  $('#go').onclick = () => {
+    const info = { cls: $('#cls').value.trim(), seat: $('#seat').value.trim() };
+    if (!S.preview && (!info.cls || !info.seat)) { $('#err').textContent = '請填寫班級和座號'; return; }
+    S.info = info; store('quiz_who', info);
+    quizView();
+  };
+}
+
+function headBar(withProg) {
+  const t = S.qz.questions.length;
+  return `<div class="bar"><h1>${esc(S.qz.title)}</h1>
+    ${withProg ? `<div class="prog">作答進度 <span class="track"><i id="pbar"></i></span> <span id="ptxt">0／${t}</span></div>` : ''}
+    <div class="who">${esc(S.info.cls)} 班 ${esc(S.info.seat)} 號</div></div>`;
+}
+function groupHead(g) {
+  if (g.seg === 0) return g.qs.length ? '全文統整' : '文章最後一部分';
+  const ns = g.texts.map(t => t.n);
+  return ns.length > 1 ? `第 ${ns[0]}～${ns[ns.length - 1]} 段` : `第 ${ns[0]} 段`;
+}
+function passageHtml(g, first) {
+  const a = S.qz.article || {};
+  const head = first ? `<div class="ttl">${esc(a.title || '')}</div>${a.author ? `<div class="au">${esc(a.author)}</div>` : ''}` : '';
+  if (!g.texts.length && !head) return '';
+  return `<div class="passage">${head}${g.texts.map(t => `<p>${esc(t.text)}</p>`).join('')}</div>`;
+}
+
+/* ---------- 作答畫面 ---------- */
+function quizView() {
+  const st = S.qz.settings || {};
+  buildGroups();
+  S.qz.questions.forEach(q => { const idx = q.options.map((_, k) => k); S.optOrder[q.qid] = st.shuffleO ? shuffle(idx) : idx; });
+  S.ans = {}; S.t0 = Date.now();
+  let n = 0;
+  $('#app').innerHTML = headBar(true) + `<div class="main">
+    ${S.groups.map((g, gi) => `<section class="seg">
+      <div class="seg-h">${groupHead(g)}</div>
+      ${passageHtml(g, gi === 0)}
+      ${g.seg === 0 && g.qs.length ? `<details class="full" ${S.groups.length === 1 ? 'open' : ''}><summary>📖 看完整文章</summary><div class="passage">${fullArticle()}</div></details>` : ''}
+      ${g.qs.map(q => `<div class="q"><div class="stem"><b>${++n}.</b>${esc(q.q)}</div>
+        ${S.optOrder[q.qid].map((k, d) => `<div class="opt" role="radio" tabindex="0" data-q="${q.qid}" data-k="${k}"><span class="dot">${L[d]}</span><span>${esc(q.options[k])}</span></div>`).join('')}
+      </div>`).join('')}
+    </section>`).join('')}
+    <button class="big" id="send">交卷</button><div class="err" id="err"></div>
+  </div>`;
+  const pick = o => {
+    const qid = o.dataset.q;
+    S.ans[qid] = +o.dataset.k;
+    $$(`.opt[data-q="${qid}"]`).forEach(x => x.classList.toggle('on', x === o));
+    const c = Object.keys(S.ans).length, t = S.qz.questions.length;
+    $('#pbar').style.width = Math.round(c / t * 100) + '%'; $('#ptxt').textContent = c + '／' + t;
+  };
+  $$('.opt').forEach(o => { o.onclick = () => pick(o); o.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o); } }; });
+  $('#send').onclick = send;
+  window.onbeforeunload = e => { if (Object.keys(S.ans).length) { e.preventDefault(); e.returnValue = ''; } };
+  window.scrollTo(0, 0);
+}
+
+async function send() {
+  const miss = S.qz.questions.length - Object.keys(S.ans).length;
+  if (miss && !confirm(`還有 ${miss} 題沒有作答，確定要交卷嗎？`)) return;
+  if (!miss && !confirm('確定要交卷了嗎？')) return;
+  const b = $('#send'); b.disabled = true; b.textContent = '交卷中……';
+  try {
+    const r = await call('submitQuiz', S.id, S.info, S.ans, (Date.now() - S.t0) / 1000, S.preview);
+    window.onbeforeunload = null;
+    resultView(r);
+  } catch (e) {
+    b.disabled = false; b.textContent = '交卷';
+    $('#err').textContent = '交卷失敗：' + e.message + '（作答內容還在，請再按一次交卷）';
+  }
+}
+
+/* ---------- 成績畫面（依段落檢討） ---------- */
+function resultView(r) {
+  const D = {}; r.detail.forEach(d => D[d.qid] = d);
+  const msg = r.score >= 90 ? '太棒了！讀得非常仔細 🎉' : r.score >= 70 ? '很不錯！再看看錯的題目 👍' : r.score >= 50 ? '回到文章找證據，再想一想 💪' : '別灰心，跟著解析回文章看一看 📖';
+  let n = 0;
+  $('#app').innerHTML = headBar(false) + `<div class="main">
+    <div class="result"><div class="mut">你的成績</div><div class="score">${r.score}<small> 分</small></div>
+      <div>答對 ${r.correct} 題／共 ${r.total} 題</div><div class="mut" style="margin-top:6px">${msg}</div>
+      ${S.preview ? '<div class="mut" style="margin-top:6px">（預覽模式，不列入紀錄）</div>' : ''}</div>
+    ${S.groups.map((g, gi) => `<section class="seg"><div class="seg-h">${groupHead(g)}</div>${passageHtml(g, gi === 0)}
+      ${g.qs.map(q => { const d = D[q.qid] || {};
+        return `<div class="q"><div class="stem"><b>${++n}.</b>${esc(q.q)}<span class="mark ${d.ok ? 'ok' : 'ng'}">${d.ok ? '✓ 答對' : (d.chosen < 0 ? '未作答' : '✗ 答錯')}</span></div>
+          ${S.optOrder[q.qid].map((k, i) => { let c = '';
+            if (k === d.chosen) c = d.ok ? 'right' : 'wrong';
+            if (r.showResult && k === Number(d.answer)) c = 'right';
+            return `<div class="opt ${c}" style="cursor:default"><span class="dot">${L[i]}</span><span>${esc(q.options[k])}</span></div>`; }).join('')}
+          ${r.showResult && (d.explanation || d.evidence) ? `<div class="exp">${d.evidence ? `<div>📖 <b>文章證據：</b>${esc(d.evidence)}</div>` : ''}${d.explanation ? `<div>💡 <b>解析：</b>${esc(d.explanation)}</div>` : ''}</div>` : ''}
+        </div>`; }).join('')}</section>`).join('')}
+  </div>`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 初始化 ---------- */
+function boot(p) {
+  S.id = p.quiz || ''; S.preview = p.preview === '1'; S.api = p.api || API_URL;
+  if (S.preview) $('#pv').classList.remove('hidden');
+  if (!S.id) { $('#app').innerHTML = '<div class="center"><div class="card"><h2>缺少測驗代碼</h2><p>請用老師提供的連結或 QR Code 開啟。</p></div></div>'; return; }
+  call('getQuizForStudent', S.id).then(qz => {
+    if (qz.closed) {
+      $('#app').innerHTML = `<div class="center"><div class="card"><h2>${esc(qz.title)}</h2><p>${qz.expired ? '這份測驗已經結束（題目只保留 3 天）。' : '這份測驗目前沒有開放作答，請詢問老師。'}</p></div></div>`;
+      return;
+    }
+    S.qz = qz; startView();
+  }).catch(e => {
+    $('#app').innerHTML = `<div class="center"><div class="card"><h2>無法開啟測驗</h2><p>${esc(e.message)}</p></div></div>`;
+  });
+}
+if (IN_GAS && google.script.url) google.script.url.getLocation(loc => boot(loc.parameter || {}));
+else boot(Object.fromEntries(new URLSearchParams(location.search)));
+</script>
+</body>
+</html>
