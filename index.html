@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>線上閱讀測驗</title>
@@ -75,10 +74,10 @@ details.full summary{cursor:pointer;color:var(--pri);font-size:15px;padding:6px 
 <script>
 /* ================================================================
  * 放到 GitHub Pages 時：把下面的 API_URL 換成「所有人」存取的
- * Apps Script 部署網址（https://script.google.com/macros/s/……/exec）
+ * Apps Script 部署網址（https:\/\/script.google.com/macros/s/……/exec）
  * 由 Apps Script 直接提供這個頁面時，不用改。
  * ================================================================ */
-const API_URL = '';
+const API_URL = 'https:\/\/script.google.com/macros/s/AKfycbx6c3iu0ihBlMvqcSlYa5dPHIs9kibYnd7ru0LzgjdDKZrd-aam6IjyVS2uMiD8HQ/exec';
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));

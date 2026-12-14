@@ -276,6 +276,7 @@ body{padding-bottom:30px}
       <div class="gd-card"><span>💻</span><b>在同一台電腦管理</b><p>題目與管理權都在出題的電腦；換電腦就看不到成績、也不能關閉測驗，請在同一台電腦完成檢討。</p></div>
       <div class="gd-card"><span>🧹</span><b>清除瀏覽器資料會不見</b><p>清除瀏覽紀錄、使用無痕視窗，學習單與測驗都會消失。重要的請列印、匯出 Word，或在學習單庫「下載備份」。</p></div>
       <div class="gd-card"><span>🙈</span><b>不收集學生姓名</b><p>學生只填班級、座號；系統不建立試算表、不在雲端保存成績。</p></div>
+      <div class="gd-card"><span>🔄</span><b>從舊網址搬過來</b><p>舊版（script.google.com 網址）存的學習單，請在舊版「學習單庫」按「下載備份」，再到這裡的學習單庫「匯入備份」。</p></div>
       <div class="gd-card"><span>🖥</span><b>公用電腦</b><p>用完請到「設定」清除自己的 API Key，並刪除學習單庫中不需要的資料。</p></div>
     </div>
   </section>
@@ -398,14 +399,14 @@ body{padding-bottom:30px}
  * 系統網址（老師用，限 @dcps.tn.edu.tw 網域）
  * 部署網址若更換，改這一行即可
  * ================================================================ */
-const APP_URL = 'https://script.google.com/macros/s/AKfycbx6c3iu0ihBlMvqcSlYa5dPHIs9kibYnd7ru0LzgjdDKZrd-aam6IjyVS2uMiD8HQ/exec';
+const APP_URL = 'app.html';
 const GUIDE_IMG = 'guide/';
 const GUIDE_VER = '3';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m, ms) { const d = $('#toastBox'); d.textContent = m; d.classList.remove('hidden'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.add('hidden'), ms || 2600); }
-$$('[data-app]').forEach(a => { a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-app]').forEach(a => { a.href = APP_URL;  });
 $$('#v-guide img[data-g]').forEach(img => {
   img.loading = 'lazy';
   img.onerror = () => img.closest('figure').classList.add('noimg');
